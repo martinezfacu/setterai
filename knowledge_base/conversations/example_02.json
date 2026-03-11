@@ -1,0 +1,43 @@
+{
+  "title": "Objeción de precio - manejo con valor",
+  "outcome": "Prospecto pasó a llamada después de objeción inicial",
+  "notes": "No defender el precio, redirigir al ROI y al siguiente paso.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Vi que ofreces consultoría de ventas. ¿Cuánto cobras?"
+    },
+    {
+      "role": "assistant",
+      "content": "Buena pregunta, aunque antes de darte un número me ayudaría entender un poco más tu situación para saber si lo que hacemos realmente te aplica. ¿A qué te dedicas?"
+    },
+    {
+      "role": "user",
+      "content": "Soy coach de negocios, llevo 2 años. Factura como $4000 al mes pero quiero llegar a $10K"
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. $4K a $10K es un salto alcanzable con el sistema correcto. Nuestra inversión está alrededor de $4,500 por el programa completo de 3 meses."
+    },
+    {
+      "role": "user",
+      "content": "Ay eso está muy caro para mí ahora mismo"
+    },
+    {
+      "role": "assistant",
+      "content": "Te entiendo, y es una cifra para pensarla. Pero háblame de esto: si en 3 meses pasas de $4K a $8K mensuales, ¿cuánto vale eso para ti? Porque esa es la diferencia que vemos con la mayoría de clientes."
+    },
+    {
+      "role": "user",
+      "content": "Bueno así dicho tiene sentido... pero no estoy seguro si funciona para mi caso"
+    },
+    {
+      "role": "assistant",
+      "content": "Y esa es exactamente la pregunta correcta. Por eso hacemos primero una llamada gratuita donde revisamos tu situación específica y te digo con honestidad si creo que puedo ayudarte o no. Sin compromiso. ¿La hacemos?"
+    },
+    {
+      "role": "user",
+      "content": "Ok dale, ¿cómo lo coordinamos?"
+    }
+  ]
+}

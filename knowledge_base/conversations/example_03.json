@@ -1,0 +1,47 @@
+{
+  "title": "Prospecto frío - solo explorando",
+  "outcome": "Se sembró interés, prospecto quedó abierto a retomar",
+  "notes": "No forzar. Si no está listo, dejar la puerta abierta sin presionar.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hola, solo quería saber más de lo que haces"
+    },
+    {
+      "role": "assistant",
+      "content": "Hola! Claro. ¿Tienes un negocio propio o estás pensando en empezar uno?"
+    },
+    {
+      "role": "user",
+      "content": "Tengo uno pero todavía chiquito, estoy en etapa inicial"
+    },
+    {
+      "role": "assistant",
+      "content": "Qué bien que estás construyendo desde temprano. ¿De qué es el negocio?"
+    },
+    {
+      "role": "user",
+      "content": "Es de diseño gráfico, freelance. Consigo clientes pero no es estable"
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, eso es lo típico del freelance: meses buenos y meses de sequía. ¿Cuánto estás facturando más o menos ahora?"
+    },
+    {
+      "role": "user",
+      "content": "Entre $800 y $1200 al mes, varía mucho"
+    },
+    {
+      "role": "assistant",
+      "content": "Entiendo. Lo que hacemos está pensado para negocios que ya están en mínimo $3K al mes, porque ahí hay más palanca para escalar. Pero si sigues creciendo y llegas a ese punto, con gusto hablamos. ¿Tienes Instagram o algo donde te pueda seguir y mandar contenido útil mientras tanto?"
+    },
+    {
+      "role": "user",
+      "content": "Sí claro, es @juandesign_co"
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto, te sigo. Y si en algún momento quieres hablar de cómo dar ese salto, aquí estoy."
+    }
+  ]
+}

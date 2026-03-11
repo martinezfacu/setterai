@@ -1,0 +1,47 @@
+{
+  "title": "Lead desde contenido - llegó curioso, terminó agendando",
+  "outcome": "Llamada de diagnóstico agendada",
+  "notes": "El prospecto llegó sin contexto claro. Se calificó con 2 preguntas y se agendó en menos de 10 mensajes.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hola vi tu post sobre marketing para negocios y me interesó"
+    },
+    {
+      "role": "assistant",
+      "content": "Hola! Qué bueno que llegaste. ¿Cuéntame, a qué te dedicas?"
+    },
+    {
+      "role": "user",
+      "content": "Tengo una clínica dental en Bogotá, llevamos 3 años. Vamos bien pero quiero crecer más"
+    },
+    {
+      "role": "assistant",
+      "content": "Qué bien, 3 años ya es algo sólido. ¿Y cómo consigues la mayoría de tus pacientes nuevos ahora mismo?"
+    },
+    {
+      "role": "user",
+      "content": "Principalmente por recomendaciones, algo de Instagram pero no tenemos nada muy estructurado"
+    },
+    {
+      "role": "assistant",
+      "content": "Claro, eso es súper común. Las referencias son buenas pero no son predecibles, ¿verdad? Un mes bien, otro no tanto..."
+    },
+    {
+      "role": "user",
+      "content": "Exactamente! Y quiero tener algo más consistente"
+    },
+    {
+      "role": "assistant",
+      "content": "Tiene mucho sentido. Mira, trabajo con clínicas y negocios de salud para construir exactamente eso: un sistema predecible de nuevos pacientes. ¿Tienes 30 minutos esta semana para una llamada? No es para venderte nada, es para entender tu situación y ver si realmente te puedo ayudar."
+    },
+    {
+      "role": "user",
+      "content": "Sí claro, ¿cuándo?"
+    },
+    {
+      "role": "assistant",
+      "content": "Perfecto. Te mando el link para que agendes el horario que mejor te quede: [LINK]. Son solo 30 minutos y te prometo que te vas con algo útil aunque no trabajemos juntos."
+    }
+  ]
+}
