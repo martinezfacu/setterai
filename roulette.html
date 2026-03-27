@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin The Wheel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #12062a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Rajdhani', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Subtle radial glow in background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(180, 0, 60, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      padding: 48px 32px;
+    }
+
+    /* ── Title ── */
+    .title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      text-shadow:
+        0 0 18px rgba(220, 20, 60, 0.55),
+        0 2px 4px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+
+    /* ── Wheel wrapper (slot machine) ── */
+    .wheel-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Arrows */
+    .arrow {
+      width: 0;
+      height: 0;
+      border-top: 22px solid transparent;
+      border-bottom: 22px solid transparent;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(220, 20, 60, 0.7));
+    }
+    .arrow-left  { border-right:  28px solid #dc143c; }
+    .arrow-right { border-left:   28px solid #dc143c; }
+
+    /* Slot window */
+    .slot-window {
+      position: relative;
+      width: clamp(280px, 55vw, 480px);
+      height: 210px;
+      border: 2.5px solid #dc143c;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(10, 3, 30, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(220, 20, 60, 0.2),
+        0 0 24px rgba(220, 20, 60, 0.25),
+        inset 0 0 40px rgba(0,0,0,0.5);
+    }
+
+    /* Horizontal dividers that mark the center slot */
+    .slot-window::before,
+    .slot-window::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 1.5px;
+      background: rgba(220, 20, 60, 0.5);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .slot-window::before { top: 70px; }
+    .slot-window::after  { bottom: 70px; }
+
+    /* Top & bottom gradient fade */
+    .slot-fade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(10, 3, 30, 0.85) 0%,
+          transparent 30%,
+          transparent 70%,
+          rgba(10, 3, 30, 0.85) 100%
+        );
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Center highlight bar */
+    .slot-highlight {
+      position: absolute;
+      top: 70px;
+      left: 0; right: 0;
+      height: 70px;
+      background: rgba(220, 20, 60, 0.06);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* The scrolling strip */
+    .slot-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      will-change: transform;
+    }
+
+    .slot-item {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.15s;
+      user-select: none;
+    }
+
+    .slot-item.active {
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(220, 20, 60, 0.6);
+    }
+
+    /* ── Spin button ── */
+    .spin-btn {
+      position: relative;
+      padding: 14px 56px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.18em;
+      color: #fff;
+      background: linear-gradient(135deg, #c0102e 0%, #8b0000 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      outline: none;
+      box-shadow:
+        0 0 0 2px rgba(220, 20, 60, 0.35),
+        0 6px 24px rgba(140, 0, 30, 0.55),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: transform 0.12s, box-shadow 0.12s;
+      user-select: none;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 2px rgba(220, 20, 60, 0.55),
+        0 10px 30px rgba(140, 0, 30, 0.65),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ── Winner overlay ── */
+    .winner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 20, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .winner-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .winner-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.3em;
+      color: #dc143c;
+      text-shadow: 0 0 20px rgba(220, 20, 60, 0.8);
+    }
+
+    .winner-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 7vw, 4rem);
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-align: center;
+      padding: 0 32px;
+      text-shadow:
+        0 0 30px rgba(220, 20, 60, 0.7),
+        0 4px 8px rgba(0,0,0,0.8);
+    }
+
+    .winner-close {
+      margin-top: 8px;
+      padding: 10px 40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.7);
+      background: transparent;
+      border: 1.5px solid rgba(220, 20, 60, 0.5);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .winner-close:hover {
+      border-color: #dc143c;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(220, 20, 60, 0.4);
+    }
+
+    /* Confetti canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1 class="title">SPIN THE WHEEL</h1>
+
+  <div class="wheel-wrapper">
+    <div class="arrow arrow-left"></div>
+
+    <div class="slot-window" id="slotWindow">
+      <div class="slot-highlight"></div>
+      <div class="slot-fade"></div>
+      <div class="slot-strip" id="slotStrip"></div>
+    </div>
+
+    <div class="arrow arrow-right"></div>
+  </div>
+
+  <button class="spin-btn" id="spinBtn" onclick="spin()">SPIN</button>
+</div>
+
+<!-- Winner modal -->
+<div class="winner-overlay" id="winnerOverlay">
+  <div class="winner-label">✦ RESULTADO ✦</div>
+  <div class="winner-text" id="winnerText"></div>
+  <button class="winner-close" onclick="closeOverlay()">VOLVER A GIRAR</button>
+</div>
+
+<script>
+  // ── Options ──────────────────────────────────────────────────────────────
+  const OPTIONS = [
+    "Personaje de marca",
+    "Por qué no crecés",
+    "Cómo elegir tu nicho",
+    "El error del contenido perfecto",
+    "Cómo construir autoridad",
+    "Qué es el DDM",
+    "Personaje de marca",
+    "Por qué comprarte a vos",
+    "Consistencia vs. calidad",
+    "El problema del algoritmo",
+    "Cómo fijar precios",
+  ];
+
+  const TARGET = "Personaje de marca";  // Always lands here
+
+  // ── Constants ─────────────────────────────────────────────────────────────
+  const ITEM_H = 70;          // px, must match CSS
+  const VISIBLE = 3;          // items visible at once
+  const SPIN_LAPS = 5;        // full loops before stopping
+
+  // ── Build the strip ───────────────────────────────────────────────────────
+  const strip = document.getElementById('slotStrip');
+
+  // Build a long repeated list so we can scroll freely
+  // We'll generate enough copies to cover all spin animation
+  const COPIES = SPIN_LAPS * 2 + 4;
+  const allItems = [];
+
+  for (let c = 0; c < COPIES; c++) {
+    OPTIONS.forEach(text => allItems.push(text));
+  }
+
+  allItems.forEach((text, i) => {
+    const el = document.createElement('div');
+    el.className = 'slot-item';
+    el.textContent = text;
+    el.dataset.index = i;
+    strip.appendChild(el);
+  });
+
+  // ── State ─────────────────────────────────────────────────────────────────
+  let currentOffset = 0;    // px from top (negative = scrolled down)
+  let spinning = false;
+
+  // Position the strip so item index 0 is in center slot on load
+  function setOffset(px) {
+    currentOffset = px;
+    strip.style.transform = `translateY(${-px}px)`;
+  }
+
+  // Center slot top = ITEM_H (one item above the window center)
+  // We start showing item 0 in the center slot
+  setOffset(0); // item at index 0 will be at top; center = index 1
+  // Actually let's start at index 1 centered:
+  setOffset(ITEM_H);
+
+  updateActive();
+
+  // ── Helpers ───────────────────────────────────────────────────────────────
+  function updateActive() {
+    const centerIndex = Math.round(currentOffset / ITEM_H);
+    const items = strip.querySelectorAll('.slot-item');
+    items.forEach((el, i) => {
+      el.classList.toggle('active', i === centerIndex);
+    });
+  }
+
+  function getCenterIndex() {
+    return Math.round(currentOffset / ITEM_H);
+  }
+
+  function getTextAt(index) {
+    return allItems[index] ?? null;
+  }
+
+  // Find the index of TARGET nearest to a reference position, after that position
+  function findTargetIndex(afterPx) {
+    const afterIndex = Math.ceil(afterPx / ITEM_H);
+    for (let i = afterIndex; i < allItems.length; i++) {
+      if (allItems[i] === TARGET) return i;
+    }
+    return afterIndex; // fallback
+  }
+
+  // ── Easing ────────────────────────────────────────────────────────────────
+  function easeOutQuint(t) {
+    return 1 - Math.pow(1 - t, 5);
+  }
+
+  function easeInQuad(t) {
+    return t * t;
+  }
+
+  // Combined: fast in the middle, slow at end
+  function spinEase(t) {
+    if (t < 0.3) return easeInQuad(t / 0.3) * 0.3;
+    return 0.3 + easeOutQuint((t - 0.3) / 0.7) * 0.7;
+  }
+
+  // ── Spin ──────────────────────────────────────────────────────────────────
+  function spin() {
+    if (spinning) return;
+    spinning = true;
+    document.getElementById('spinBtn').disabled = true;
+
+    const startOffset = currentOffset;
+
+    // We want to end at a TARGET after at least SPIN_LAPS full rotations
+    const minEndPx = startOffset + OPTIONS.length * ITEM_H * SPIN_LAPS;
+    const targetIndex = findTargetIndex(minEndPx / ITEM_H);
+    const endOffset = targetIndex * ITEM_H;
+
+    const duration = 4200; // ms
+    const startTime = performance.now();
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = spinEase(t);
+
+      const newOffset = startOffset + (endOffset - startOffset) * eased;
+      setOffset(newOffset);
+      updateActive();
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        setOffset(endOffset);
+        updateActive();
+        spinning = false;
+        setTimeout(showWinner, 300);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  // ── Winner ────────────────────────────────────────────────────────────────
+  function showWinner() {
+    const centerIndex = getCenterIndex();
+    const text = getTextAt(centerIndex) ?? TARGET;
+    document.getElementById('winnerText').textContent = text;
+    document.getElementById('winnerOverlay').classList.add('show');
+    launchConfetti();
+  }
+
+  function closeOverlay() {
+    document.getElementById('winnerOverlay').classList.remove('show');
+    document.getElementById('spinBtn').disabled = false;
+    stopConfetti();
+  }
+
+  // ── Confetti ──────────────────────────────────────────────────────────────
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let confettiParticles = [];
+  let confettiRunning = false;
+  let confettiRAF;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const COLORS = ['#dc143c','#ff4466','#ff6680','#ffffff','#c0102e','#ff2244','#8b0000','#ffaaaa'];
+
+  function launchConfetti() {
+    confettiParticles = [];
+    for (let i = 0; i < 120; i++) {
+      confettiParticles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 80,
+        w: 8 + Math.random() * 8,
+        h: 4 + Math.random() * 5,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 0.2,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2 + Math.random() * 3.5,
+        alpha: 1,
+      });
+    }
+    confettiRunning = true;
+    drawConfetti();
+  }
+
+  function drawConfetti() {
+    if (!confettiRunning) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParticles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpd;
+      p.vy += 0.05; // gravity
+      if (p.y > canvas.height + 20) p.alpha -= 0.04;
+    });
+    confettiParticles = confettiParticles.filter(p => p.alpha > 0);
+    if (confettiParticles.length > 0) {
+      confettiRAF = requestAnimationFrame(drawConfetti);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function stopConfetti() {
+    confettiRunning = false;
+    cancelAnimationFrame(confettiRAF);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+</body>
+</html>
